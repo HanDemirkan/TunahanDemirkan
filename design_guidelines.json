@@ -1,0 +1,135 @@
+{
+  "project_name": "Balıkesir Ulaşım - Otobüs Hat Bilgi Sistemi",
+  "identity": {
+    "persona": "E1 - The Anti-AI Designer",
+    "tone": "Premium Municipal, Reliable, Efficient, Modern",
+    "archetype": "Swiss & High-Contrast (Adapted for Utility)"
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Barlow Condensed, sans-serif",
+      "body": "Inter, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl font-bold tracking-tight",
+      "h2": "text-2xl font-semibold tracking-tight",
+      "h3": "text-xl font-semibold",
+      "body": "text-base font-normal leading-relaxed",
+      "small": "text-sm font-medium text-muted-foreground"
+    }
+  },
+  "colors": {
+    "theme": "light",
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0F172A",
+        "foreground": "#FFFFFF",
+        "description": "Deep Corporate Blue (Slate 900) - Authority & Stability"
+      },
+      "secondary": {
+        "DEFAULT": "#0EA5E9",
+        "foreground": "#FFFFFF",
+        "description": "Vibrant Sky Blue (Sky 500) - Accessibility & Movement"
+      },
+      "background": "#F5F7FA",
+      "surface": "#FFFFFF",
+      "border": "#E2E8F0",
+      "muted": "#F1F5F9",
+      "accent": {
+        "blue": "#38BDF8",
+        "red": "#EF4444",
+        "green": "#22C55E",
+        "yellow": "#EAB308"
+      }
+    },
+    "gradients": {
+      "none": "No gradients allowed for backgrounds. Solid colors only."
+    }
+  },
+  "layout": {
+    "structure": "Split View Dashboard",
+    "grid": "Grid with 2 columns: Left (Content/Tabs) - Right (Map)",
+    "container": "max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8",
+    "spacing": {
+      "section_gap": "gap-6",
+      "card_padding": "p-6",
+      "element_gap": "gap-4"
+    },
+    "z_index": {
+      "map": 0,
+      "overlays": 10,
+      "dropdowns": 50,
+      "modals": 100
+    }
+  },
+  "components": {
+    "Search": {
+      "type": "Combobox (Shadcn)",
+      "styling": "h-12 text-lg shadow-sm border-2 border-slate-200 focus:border-primary rounded-xl",
+      "placeholder": "Hat no veya durak adı ile arayın...",
+      "icon": "Search (Lucide)"
+    },
+    "Tabs": {
+      "type": "Segmented Control",
+      "styling": "bg-slate-100 p-1 rounded-lg",
+      "active_state": "bg-white text-primary shadow-sm",
+      "inactive_state": "text-slate-500 hover:text-slate-700"
+    },
+    "Cards": {
+      "styling": "bg-white rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-100",
+      "hover": "hover:shadow-md transition-shadow duration-200"
+    },
+    "Map": {
+      "library": "react-leaflet",
+      "height": "h-[600px] sticky top-4",
+      "tiles": "CartoDB Voyager (Clean, muted)",
+      "elements": {
+        "route_outbound": "Blue Polyline (#0EA5E9)",
+        "route_inbound": "Red Polyline (#EF4444)",
+        "stops": "Circular markers with white fill and colored border"
+      }
+    },
+    "Buttons": {
+      "primary": "bg-primary text-white hover:bg-slate-800 rounded-lg h-10 px-4 font-medium",
+      "ghost": "bg-transparent text-slate-600 hover:bg-slate-100 rounded-lg"
+    }
+  },
+  "assets": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke 1.5px or 2px"
+    },
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1765698708897-0571408ba039?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBibHVlJTIwYnVzJTIwY2l0eSUyMHN0cmVldHxlbnwwfHx8fDE3NzIwMjE4NzB8MA&ixlib=rb-4.1.0&q=85",
+      "empty_state": "https://images.pexels.com/photos/23891361/pexels-photo-23891361.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "tech_stack": {
+    "frontend": "React",
+    "styling": "Tailwind CSS",
+    "ui_library": "Shadcn/UI (Radix Primitives)",
+    "map": "Leaflet + React-Leaflet",
+    "state_management": "React Context or Local State",
+    "icons": "Lucide React",
+    "utils": "clsx, tailwind-merge, date-fns"
+  },
+  "instructions_to_main_agent": [
+    "INSTALL DEPENDENCIES FIRST: npm install leaflet react-leaflet lucide-react clsx tailwind-merge date-fns",
+    "Ensure 'leaflet/dist/leaflet.css' is imported in index.js or App.js",
+    "Create a 'components/bus-ui' folder for all specific components.",
+    "Use 'Barlow Condensed' for all numeric data (Time, Route Numbers) and Headings.",
+    "Implement the 'Split View' strictly: Left side for interaction/data, Right side for Map.",
+    "The Map must be 'Sticky' on the right side so it stays visible while scrolling the timetable.",
+    "Timetable Grid: Use a dense grid for hours (e.g., grid-cols-6 or grid-cols-8).",
+    "Mock Data: Create a robust 'mockData.js' file with realistic Balıkesir bus routes (e.g., 23T, G1, 101) and stops.",
+    "Accessibility: Ensure contrast ratios are met. Text on Light Blue buttons must be White or Dark Blue depending on shade."
+  ],
+  "UNIVERSAL_GUIDELINES": [
+    "Do not use generic 'Inter' for everything. Use 'Barlow Condensed' for distinctiveness.",
+    "Avoid 'AI Slop': No centered layouts for data tables. Use proper alignment.",
+    "Micro-interactions: Buttons should have active scale-down effects.",
+    "Use 'sonner' for any toast notifications (e.g., 'Hat bilgileri güncellendi').",
+    "Data-testid: All interactive elements must have data-testid attributes."
+  ]
+}
